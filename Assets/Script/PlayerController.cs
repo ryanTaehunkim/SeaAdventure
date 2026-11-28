@@ -16,6 +16,11 @@ public class PlayerController : MonoBehaviour
     [Tooltip("모델의 앞 방향 보정 (꼬리가 앞을 보면 180)")]
     [SerializeField, Range(-180f, 180f)] private float modelYawOffset = 180f;
 
+    [Header("애니메이션 설정")]
+    [Tooltip("비워두면 거북이(또는 자식 오브젝트)에서 Animator를 자동으로 찾습니다.")]
+    [SerializeField] private Animator animator;
+    [SerializeField] private string speedParameterName = "T_Speed";
+
     [Header("마우스 화면 회전 설정")]
     [Tooltip("마우스로 회전시킬 카메라 또는 카메라 피벗 오브젝트 (비워두면 Main Camera 사용)")]
     [SerializeField] private Transform cameraPivot;
@@ -47,6 +52,7 @@ public class PlayerController : MonoBehaviour
     private bool autoCarryPointCreated;
 
     public bool IsCarryingRabbit => isCarryingRabbit;
+    public float CurrentSpeed => rb != null ? GetHorizontalVelocity().magnitude : 0f;
 
     private void Awake()
     {
@@ -55,6 +61,9 @@ public class PlayerController : MonoBehaviour
         rb.useGravity = true;
         rb.constraints = RigidbodyConstraints.FreezeRotation;
         rb.interpolation = RigidbodyInterpolation.Interpolate;
+
+        if (animator == null)
+            animator = GetComponentInChildren<Animator>();
 
         if (cameraPivot == null && Camera.main != null)
             cameraPivot = Camera.main.transform;
@@ -75,6 +84,9 @@ public class PlayerController : MonoBehaviour
 
     private void Start()
     {
+        if (animator == null)
+            Debug.LogWarning("[PlayerController] Animator를 찾지 못했습니다. Inspector에서 연결하세요.", this);
+
         if (rabbit == null && !string.IsNullOrEmpty(rabbitObjectName))
         {
             GameObject found = GameObject.Find(rabbitObjectName);
@@ -97,6 +109,7 @@ public class PlayerController : MonoBehaviour
     {
         ReadInputs();
         HandleCameraRotation();
+        UpdateAnimation();
 
         if (autoCarryPointCreated)
             ApplyCarryPointTransform();
@@ -108,6 +121,12 @@ public class PlayerController : MonoBehaviour
     private void FixedUpdate()
     {
         HandleMovement();
+    }
+
+    private void UpdateAnimation()
+    {
+        if (animator == null) return;
+        animator.SetFloat(speedParameterName, CurrentSpeed);
     }
 
     private void ReadInputs()
