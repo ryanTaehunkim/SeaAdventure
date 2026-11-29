@@ -44,7 +44,7 @@ public class PlayerController2 : MonoBehaviour
     [SerializeField] private Transform rabbit;
     [Tooltip("토끼가 얹힐 위치. 비워두면 거북이 자식으로 자동 생성합니다.")]
     [SerializeField] private Transform rabbitSeat;
-    [Tooltip("RabbitSeat를 자동 생성할 때의 로컬 위치 (거북이 등 위로 조절)")]
+    [Tooltip("RabbitSeat를 자동 생성할 때의 로컬 위치 (거북이 등 위로 조절). 실행 중에도 실시간 반영됩니다.")]
     [SerializeField] private Vector3 seatLocalPosition = new Vector3(0f, 0.6f, 0f);
     [Tooltip("토끼가 업혔을 때 거북이 기준 Y 회전. 토끼가 거북이와 반대를 보면 180, 옆을 보면 90 / -90")]
     [SerializeField] private float rabbitYawOffset = 180f;
@@ -68,6 +68,7 @@ public class PlayerController2 : MonoBehaviour
     private float currentDistance;
     private Vector3 horizontalVelocity;
     private float verticalVelocity;
+    private bool seatAutoCreated;   // 자동 생성한 Seat만 Inspector 값을 매 프레임 적용
 
     private void Awake()
     {
@@ -115,6 +116,7 @@ public class PlayerController2 : MonoBehaviour
             rabbitSeat = seat.transform;
             rabbitSeat.SetParent(transform, false);
             rabbitSeat.localPosition = seatLocalPosition;
+            seatAutoCreated = true;
         }
 
         if (rabbitOxygen == null)
@@ -126,6 +128,7 @@ public class PlayerController2 : MonoBehaviour
 
     private void Update()
     {
+        ApplySeatPosition();   // Inspector에서 Seat Local Position을 바꾸면 바로 반영
         HandleCursor();
         HandleLook();
         HandleMove();
@@ -136,6 +139,14 @@ public class PlayerController2 : MonoBehaviour
     private void LateUpdate()
     {
         UpdateCamera();
+    }
+
+    // ───────────── 토끼 자리 위치 (실시간 반영) ─────────────
+
+    private void ApplySeatPosition()
+    {
+        if (!seatAutoCreated || rabbitSeat == null) return;
+        rabbitSeat.localPosition = seatLocalPosition;
     }
 
     // ───────────── 애니메이션 ─────────────
