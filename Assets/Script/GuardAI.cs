@@ -5,7 +5,7 @@ using UnityEngine.Events;
 [RequireComponent(typeof(NavMeshAgent))]
 public class GuardAI : MonoBehaviour
 {
-    public enum GuardState { Patrol, Suspicion, Chase, Return }
+    public enum GuardState { Patrol, Suspicion, Chase, Return, Investigate }
 
     [Header("대상")]
     [Tooltip("비워두면 Player 태그 오브젝트를 자동으로 찾습니다.")]
@@ -38,6 +38,14 @@ public class GuardAI : MonoBehaviour
     [Tooltip("이 거리 안으로 들어오면 붙잡은 것으로 처리 (NavMeshAgent Stopping Distance보다 크게)")]
     [SerializeField] private float catchDistance = 1.5f;
 
+    [Header("소음 조사")]
+    [Tooltip("소리가 난 곳으로 이동할 때의 속도")]
+    [SerializeField] private float investigateSpeed = 3f;
+    [Tooltip("소리가 난 곳에 도착한 뒤 머무는 시간. 이 시간이 지나면 순찰로 복귀")]
+    [SerializeField] private float investigateWaitTime = 3f;
+    [Tooltip("소리 난 위치에서 이 거리 안에 NavMesh가 없으면 소리를 무시")]
+    [SerializeField] private float noiseSampleDistance = 3f;
+
     [Header("이벤트")]
     [Tooltip("플레이어를 붙잡았을 때 호출됩니다. 나중에 GameManager의 실패 처리를 연결합니다.")]
     public UnityEvent onPlayerCaught;
@@ -55,6 +63,8 @@ public class GuardAI : MonoBehaviour
     private float loseTimer;
     private Vector3 lastKnownPosition;
     private bool hasCaught;
+    private Vector3 noisePosition;
+    private float investigateTimer;
 
     private void Awake()
     {
@@ -101,7 +111,33 @@ public class GuardAI : MonoBehaviour
                 if (seen) { ChangeState(GuardState.Suspicion); return; }
                 if (HasArrived()) ChangeState(GuardState.Patrol);
                 break;
+
+            case GuardState.Investigate:
+                if (seen) { ChangeState(GuardState.Suspicion); return; }
+                UpdateInvestigate();
+                break;
         }
+    }
+
+    // ───────────── 외부에서 호출 ─────────────
+
+    /// <summary>
+    /// 던진 아이템 등 소리가 난 위치를 알립니다 (ThrowableItem이 호출).
+    /// 이미 플레이어를 의심·추격 중이면 무시하고, 그 외에는 소리 난 곳으로 조사하러 갑니다.
+    /// </summary>
+    public void HearNoise(Vector3 position)
+    {
+        if (hasCaught) return;
+        if (CurrentState == GuardState.Suspicion || CurrentState == GuardState.Chase) return;
+
+        // NavMesh 위의 가장 가까운 지점으로 보정 (이동할 수 없는 곳이면 무시)
+        if (!NavMesh.SamplePosition(position, out NavMeshHit hit, noiseSampleDistance, NavMesh.AllAreas))
+            return;
+
+        noisePosition = hit.position;
+
+        // 이미 조사 중이어도 새 소리 쪽으로 목적지를 갱신하려고 EnterState를 직접 호출
+        EnterState(GuardState.Investigate);
     }
 
     // ───────────── 상태별 동작 ─────────────
@@ -170,6 +206,17 @@ public class GuardAI : MonoBehaviour
             CatchPlayer();
     }
 
+    private void UpdateInvestigate()
+    {
+        // 소리 난 곳에 도착할 때까지 이동
+        if (!HasArrived()) return;
+
+        // 도착 후 잠시 머문 다음 순찰로 복귀
+        investigateTimer += Time.deltaTime;
+        if (investigateTimer >= investigateWaitTime)
+            ChangeState(GuardState.Return);
+    }
+
     // ───────────── 상태 전환 ─────────────
 
     private void ChangeState(GuardState next)
@@ -210,6 +257,13 @@ public class GuardAI : MonoBehaviour
                 agent.speed = patrolSpeed;
                 if (patrolPoints != null && patrolPoints.Length > 0)
                     agent.SetDestination(patrolPoints[patrolIndex].position);
+                break;
+
+            case GuardState.Investigate:
+                agent.isStopped = false;
+                agent.speed = investigateSpeed;
+                investigateTimer = 0f;
+                agent.SetDestination(noisePosition);
                 break;
         }
     }
