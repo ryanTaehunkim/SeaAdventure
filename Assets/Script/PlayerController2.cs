@@ -15,6 +15,12 @@ public class PlayerController2 : MonoBehaviour
     [SerializeField] private float modelYawOffset = 180f;
     [SerializeField] private float gravity = -20f;
 
+    [Header("애니메이션 설정")]
+    [Tooltip("비워두면 거북이(또는 자식 오브젝트)에서 Animator를 자동으로 찾습니다.")]
+    [SerializeField] private Animator animator;
+    [Tooltip("Animator Controller의 Float 파라미터 이름")]
+    [SerializeField] private string speedParameterName = "T_Speed";
+
     [Header("카메라")]
     [Tooltip("비워두면 Main Camera를 자동으로 사용합니다. 반드시 Hierarchy 최상위에 있어야 합니다.")]
     [SerializeField] private Transform cameraTransform;
@@ -66,10 +72,17 @@ public class PlayerController2 : MonoBehaviour
     private void Awake()
     {
         cc = GetComponent<CharacterController>();
+
+        // Awake 시점에는 토끼가 아직 자식이 아니므로 거북이의 Animator만 잡힙니다.
+        if (animator == null)
+            animator = GetComponentInChildren<Animator>();
     }
 
     private void Start()
     {
+        if (animator == null)
+            Debug.LogWarning("[PlayerController2] Animator를 찾지 못했습니다. Inspector에서 연결하세요.", this);
+
         // 카메라 준비
         if (cameraTransform == null && Camera.main != null)
             cameraTransform = Camera.main.transform;
@@ -116,12 +129,21 @@ public class PlayerController2 : MonoBehaviour
         HandleCursor();
         HandleLook();
         HandleMove();
+        UpdateAnimation();   // 이동 속도가 갱신된 뒤에 애니메이션 값을 전달
         HandleInteract();
     }
 
     private void LateUpdate()
     {
         UpdateCamera();
+    }
+
+    // ───────────── 애니메이션 ─────────────
+
+    private void UpdateAnimation()
+    {
+        if (animator == null) return;
+        animator.SetFloat(speedParameterName, CurrentSpeed);
     }
 
     // ───────────── 커서 ─────────────

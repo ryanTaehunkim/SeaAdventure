@@ -7,8 +7,6 @@ public class RabbitOxygenSystem : MonoBehaviour
     [SerializeField] private float maxOxygen = 100f;
     [Tooltip("초당 감소량")]
     [SerializeField] private float drainPerSecond = 3f;
-    [Tooltip("안전 산소 구역 안에서 초당 회복량 (감소는 멈춥니다)")]
-    [SerializeField] private float safeZoneRecoverPerSecond = 15f;
 
     [Header("테스트")]
     [Tooltip("체크하면 시작 즉시 산소가 줄어듭니다. 구출 연동 후에는 끄세요.")]
@@ -25,8 +23,6 @@ public class RabbitOxygenSystem : MonoBehaviour
     public bool IsDraining { get; private set; }
     public bool IsDepleted { get; private set; }
 
-    private int safeZoneCount;
-
     private void Start()
     {
         CurrentOxygen = maxOxygen;
@@ -39,10 +35,7 @@ public class RabbitOxygenSystem : MonoBehaviour
     {
         if (!IsDraining || IsDepleted) return;
 
-        if (safeZoneCount > 0)
-            Restore(safeZoneRecoverPerSecond * Time.deltaTime);
-        else
-            Consume(drainPerSecond * Time.deltaTime);
+        Consume(drainPerSecond * Time.deltaTime);
     }
 
     // ───────────── 외부에서 호출 ─────────────
@@ -56,22 +49,18 @@ public class RabbitOxygenSystem : MonoBehaviour
 
     public void StopDrain() => IsDraining = false;
 
-    /// <summary>공기 방울 등으로 산소를 회복합니다.</summary>
+    /// <summary>공기 방울로 산소를 회복합니다.</summary>
     public void Restore(float amount)
     {
         if (IsDepleted || amount <= 0f) return;
         SetOxygen(CurrentOxygen + amount);
     }
 
-    public void EnterSafeZone() => safeZoneCount++;
-    public void ExitSafeZone() => safeZoneCount = Mathf.Max(0, safeZoneCount - 1);
-
     /// <summary>재시작용 초기화</summary>
     public void ResetOxygen()
     {
         IsDepleted = false;
         IsDraining = false;
-        safeZoneCount = 0;
         SetOxygen(maxOxygen);
     }
 
