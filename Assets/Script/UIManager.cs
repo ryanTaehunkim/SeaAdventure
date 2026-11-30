@@ -7,9 +7,13 @@ public class UIManager : MonoBehaviour
     [Header("참조 (비워두면 씬에서 자동으로 찾습니다)")]
     [SerializeField] private GameManager gameManager;
     [SerializeField] private RabbitOxygenSystem oxygenSystem;
+    [SerializeField] private ItemThrower itemThrower;
+    [SerializeField] private PlayerController2 player;
 
     [Header("게이지")]
     [SerializeField] private Slider oxygenSlider;
+    [Tooltip("토끼를 구출하기 전에는 숨길 산소 게이지 UI 전체(배경·아이콘 포함). 비워두면 Oxygen Slider 오브젝트만 숨깁니다. UIManager가 붙은 오브젝트는 지정하지 마세요.")]
+    [SerializeField] private GameObject oxygenGaugeRoot;
     [SerializeField] private Slider timeSlider;
 
     [Header("텍스트")]
@@ -17,6 +21,12 @@ public class UIManager : MonoBehaviour
     [Tooltip("탈출구 안내 같은 짧은 메시지")]
     [SerializeField] private TMP_Text messageText;
     [SerializeField] private float messageDuration = 2.5f;
+
+    [Header("던질 아이템")]
+    [Tooltip("남은 던질 아이템 개수를 표시할 텍스트")]
+    [SerializeField] private TMP_Text itemCountText;
+    [Tooltip("{0} 자리에 남은 개수가 들어갑니다. 예) x {0}")]
+    [SerializeField] private string itemCountFormat = "x {0}";
 
     [Header("결과 화면")]
     [SerializeField] private GameObject winPanel;
@@ -29,6 +39,8 @@ public class UIManager : MonoBehaviour
     {
         if (gameManager == null) gameManager = FindFirstObjectByType<GameManager>();
         if (oxygenSystem == null) oxygenSystem = FindFirstObjectByType<RabbitOxygenSystem>();
+        if (itemThrower == null) itemThrower = FindFirstObjectByType<ItemThrower>();
+        if (player == null) player = FindFirstObjectByType<PlayerController2>();
 
         if (gameManager == null)
         {
@@ -46,8 +58,25 @@ public class UIManager : MonoBehaviour
         else
             oxygenSystem.onOxygenChanged.AddListener(OnOxygenChanged);
 
+        if (itemThrower == null)
+        {
+            Debug.LogWarning("[UIManager] ItemThrower를 찾지 못했습니다.", this);
+        }
+        else
+        {
+            itemThrower.onItemCountChanged.AddListener(OnItemCountChanged);
+            // ItemThrower가 먼저 시작해서 첫 이벤트를 놓쳤을 경우를 대비해 현재 값으로 한 번 갱신
+            OnItemCountChanged(itemThrower.ItemCount);
+        }
+
+        if (player == null)
+            Debug.LogWarning("[UIManager] PlayerController2를 찾지 못했습니다. 산소 게이지가 표시되지 않을 수 있습니다.", this);
+        else
+            player.onRabbitRescued.AddListener(ShowOxygenGauge);
+
         // 초기 상태
         if (oxygenSlider != null) oxygenSlider.value = 1f;
+        SetOxygenGaugeVisible(false);   // 토끼를 구출하기 전에는 숨김
         if (winPanel != null) winPanel.SetActive(false);
         if (losePanel != null) losePanel.SetActive(false);
         if (messageText != null) messageText.gameObject.SetActive(false);
@@ -63,6 +92,10 @@ public class UIManager : MonoBehaviour
         }
         if (oxygenSystem != null)
             oxygenSystem.onOxygenChanged.RemoveListener(OnOxygenChanged);
+        if (itemThrower != null)
+            itemThrower.onItemCountChanged.RemoveListener(OnItemCountChanged);
+        if (player != null)
+            player.onRabbitRescued.RemoveListener(ShowOxygenGauge);
     }
 
     private void Update()
@@ -89,6 +122,23 @@ public class UIManager : MonoBehaviour
     private void OnOxygenChanged(float normalized)
     {
         if (oxygenSlider != null) oxygenSlider.value = normalized;
+    }
+
+    private void ShowOxygenGauge() => SetOxygenGaugeVisible(true);
+
+    private void SetOxygenGaugeVisible(bool visible)
+    {
+        GameObject target = oxygenGaugeRoot != null
+            ? oxygenGaugeRoot
+            : (oxygenSlider != null ? oxygenSlider.gameObject : null);
+
+        if (target != null) target.SetActive(visible);
+    }
+
+    private void OnItemCountChanged(int count)
+    {
+        if (itemCountText != null)
+            itemCountText.text = string.Format(itemCountFormat, count);
     }
 
     private void UpdateMessage()
