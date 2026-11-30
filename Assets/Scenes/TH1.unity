@@ -39547,6 +39547,37 @@ MonoBehaviour:
   gameManager: {fileID: 0}
   needRabbitMessage: "\uD1A0\uB07C\uB97C \uAD6C\uCD9C\uD574\uC57C \uD0C8\uCD9C\uD560
     \uC218 \uC788\uC5B4\uC694!"
+  callWinGame: 2
+  previewUI: 0
+  questionText: "\uD1A0\uB07C \uAD6C\uCD9C\uC5D0 \uC131\uACF5\uD588\uC2B5\uB2C8\uB2E4.
+    \uD1A0\uB07C\uB97C \uC5B4\uB5BB\uAC8C \uD558\uC2E4 \uAC74\uAC00\uC694?"
+  answerAText: "\uD1A0\uB07C\uB97C \uD480\uC5B4\uC8FC\uBA70 \uC6B0\uC815\uC744 \uC313\uB294\uB2E4"
+  answerBText: "\uD1A0\uB07C\uC758 \uAC04\uC744 \uBE7C\uBA39\uB294\uB2E4"
+  questionFontSize: 56
+  answerFontSize: 40
+  font: {fileID: 12800000, guid: d0d3efac03d7db541a639c1a3c572c83, type: 3}
+  textColor: {r: 1, g: 1, b: 1, a: 1}
+  backgroundColor: {r: 0, g: 0, b: 0, a: 0.84313726}
+  buttonSize: {x: 900, y: 90}
+  answerANormalColor: {r: 0.3019608, g: 0, b: 1, a: 0.15}
+  answerAHoverColor: {r: 1, g: 1, b: 1, a: 0.35}
+  answerBNormalColor: {r: 1, g: 0.023529412, b: 0.023529412, a: 0.15}
+  answerBHoverColor: {r: 1, g: 1, b: 1, a: 0.35}
+  questionYOffset: 120
+  answerYOffset: -60
+  answerSpacing: 110
+  fadeInTime: 0.6
+  pauseTimeOnEnding: 1
+  extraDisableOnEnding: []
+  onEndingShown:
+    m_PersistentCalls:
+      m_Calls: []
+  onFriendshipChosen:
+    m_PersistentCalls:
+      m_Calls: []
+  onLiverChosen:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &947529662
 GameObject:
   m_ObjectHideFlags: 0
@@ -52102,7 +52133,7 @@ RectTransform:
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 1418562232}
   - {fileID: 1493152545}
@@ -52127,7 +52158,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 0.392}
+  m_Color: {r: 0, g: 0, b: 0, a: 0.84313726}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -61338,7 +61369,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\uC2E4\uD328"
+  m_text: "\uD1A0\uB07C \uAD6C\uCD9C\uC5D0 \uC2E4\uD328\uD588\uC2B5\uB2C8\uB2E4"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: ac193cc9fde1d46458a6d3b4938babb5, type: 2}
   m_sharedMaterial: {fileID: -2238656648682762057, guid: ac193cc9fde1d46458a6d3b4938babb5, type: 2}
@@ -61365,8 +61396,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 36
-  m_fontSizeBase: 36
+  m_fontSize: 45
+  m_fontSizeBase: 45
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -68808,8 +68839,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 36
-  m_fontSizeBase: 36
+  m_fontSize: 45
+  m_fontSizeBase: 45
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -68910,7 +68941,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7828931619443109037, guid: e6c86a0588fc84c4db27a15c22da53c0, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 107.69502
+      value: 75.94503
       objectReference: {fileID: 0}
     - target: {fileID: 7828931619443109037, guid: e6c86a0588fc84c4db27a15c22da53c0, type: 3}
       propertyPath: m_LocalPosition.y
@@ -68918,7 +68949,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7828931619443109037, guid: e6c86a0588fc84c4db27a15c22da53c0, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 40.593422
+      value: 37.193424
       objectReference: {fileID: 0}
     - target: {fileID: 7828931619443109037, guid: e6c86a0588fc84c4db27a15c22da53c0, type: 3}
       propertyPath: m_LocalRotation.w
