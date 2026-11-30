@@ -408,7 +408,7 @@ Terrain:
   m_StaticShadowCaster: 0
   m_IgnoreQualitySettings: 0
   m_ReflectionProbeUsage: 1
-  m_MaterialTemplate: {fileID: 2100000, guid: e8bcca493947deb4d8da8e2b0fd94b39, type: 2}
+  m_MaterialTemplate: {fileID: 2100000, guid: 0f3d1b62bb15f994c83dea36e84d20aa, type: 2}
   m_BakeLightProbesForTrees: 1
   m_PreserveTreePrototypeLayers: 0
   m_DeringLightProbesForTrees: 1
@@ -5424,7 +5424,7 @@ Terrain:
   m_StaticShadowCaster: 0
   m_IgnoreQualitySettings: 0
   m_ReflectionProbeUsage: 1
-  m_MaterialTemplate: {fileID: 2100000, guid: e8bcca493947deb4d8da8e2b0fd94b39, type: 2}
+  m_MaterialTemplate: {fileID: 2100000, guid: 0f3d1b62bb15f994c83dea36e84d20aa, type: 2}
   m_BakeLightProbesForTrees: 1
   m_PreserveTreePrototypeLayers: 0
   m_DeringLightProbesForTrees: 1
@@ -22940,7 +22940,7 @@ Terrain:
   m_StaticShadowCaster: 0
   m_IgnoreQualitySettings: 0
   m_ReflectionProbeUsage: 1
-  m_MaterialTemplate: {fileID: 2100000, guid: e8bcca493947deb4d8da8e2b0fd94b39, type: 2}
+  m_MaterialTemplate: {fileID: 2100000, guid: 0f3d1b62bb15f994c83dea36e84d20aa, type: 2}
   m_BakeLightProbesForTrees: 1
   m_PreserveTreePrototypeLayers: 0
   m_DeringLightProbesForTrees: 1
@@ -31164,7 +31164,7 @@ Terrain:
   m_StaticShadowCaster: 0
   m_IgnoreQualitySettings: 0
   m_ReflectionProbeUsage: 1
-  m_MaterialTemplate: {fileID: 2100000, guid: e8bcca493947deb4d8da8e2b0fd94b39, type: 2}
+  m_MaterialTemplate: {fileID: 2100000, guid: 0f3d1b62bb15f994c83dea36e84d20aa, type: 2}
   m_BakeLightProbesForTrees: 1
   m_PreserveTreePrototypeLayers: 0
   m_DeringLightProbesForTrees: 1
@@ -37755,7 +37755,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 430033435294106448, guid: 2a5239fc06c44f0468db22a0b010330a, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0
+      value: 0.7071068
       objectReference: {fileID: 0}
     - target: {fileID: 430033435294106448, guid: 2a5239fc06c44f0468db22a0b010330a, type: 3}
       propertyPath: m_LocalRotation.x
@@ -37763,7 +37763,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 430033435294106448, guid: 2a5239fc06c44f0468db22a0b010330a, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 1
+      value: 0.7071068
       objectReference: {fileID: 0}
     - target: {fileID: 430033435294106448, guid: 2a5239fc06c44f0468db22a0b010330a, type: 3}
       propertyPath: m_LocalRotation.z
@@ -37775,7 +37775,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 430033435294106448, guid: 2a5239fc06c44f0468db22a0b010330a, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: 180
+      value: 90
       objectReference: {fileID: 0}
     - target: {fileID: 430033435294106448, guid: 2a5239fc06c44f0468db22a0b010330a, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
@@ -56747,7 +56747,7 @@ Terrain:
   m_StaticShadowCaster: 0
   m_IgnoreQualitySettings: 0
   m_ReflectionProbeUsage: 1
-  m_MaterialTemplate: {fileID: 2100000, guid: e8bcca493947deb4d8da8e2b0fd94b39, type: 2}
+  m_MaterialTemplate: {fileID: 2100000, guid: 0f3d1b62bb15f994c83dea36e84d20aa, type: 2}
   m_BakeLightProbesForTrees: 1
   m_PreserveTreePrototypeLayers: 0
   m_DeringLightProbesForTrees: 1
@@ -69033,7 +69033,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7828931619443109037, guid: e6c86a0588fc84c4db27a15c22da53c0, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 75.94503
+      value: 107.49503
       objectReference: {fileID: 0}
     - target: {fileID: 7828931619443109037, guid: e6c86a0588fc84c4db27a15c22da53c0, type: 3}
       propertyPath: m_LocalPosition.y
@@ -69041,11 +69041,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7828931619443109037, guid: e6c86a0588fc84c4db27a15c22da53c0, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 37.193424
+      value: 40.143425
       objectReference: {fileID: 0}
     - target: {fileID: 7828931619443109037, guid: e6c86a0588fc84c4db27a15c22da53c0, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0
+      value: 0.7071068
       objectReference: {fileID: 0}
     - target: {fileID: 7828931619443109037, guid: e6c86a0588fc84c4db27a15c22da53c0, type: 3}
       propertyPath: m_LocalRotation.x
@@ -69053,7 +69053,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7828931619443109037, guid: e6c86a0588fc84c4db27a15c22da53c0, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 1
+      value: 0.7071068
       objectReference: {fileID: 0}
     - target: {fileID: 7828931619443109037, guid: e6c86a0588fc84c4db27a15c22da53c0, type: 3}
       propertyPath: m_LocalRotation.z
@@ -69065,7 +69065,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7828931619443109037, guid: e6c86a0588fc84c4db27a15c22da53c0, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: 180
+      value: 90
       objectReference: {fileID: 0}
     - target: {fileID: 7828931619443109037, guid: e6c86a0588fc84c4db27a15c22da53c0, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
@@ -77301,7 +77301,7 @@ Terrain:
   m_StaticShadowCaster: 0
   m_IgnoreQualitySettings: 0
   m_ReflectionProbeUsage: 1
-  m_MaterialTemplate: {fileID: 2100000, guid: e8bcca493947deb4d8da8e2b0fd94b39, type: 2}
+  m_MaterialTemplate: {fileID: 2100000, guid: 0f3d1b62bb15f994c83dea36e84d20aa, type: 2}
   m_BakeLightProbesForTrees: 1
   m_PreserveTreePrototypeLayers: 0
   m_DeringLightProbesForTrees: 1
@@ -80113,7 +80113,7 @@ Terrain:
   m_StaticShadowCaster: 0
   m_IgnoreQualitySettings: 0
   m_ReflectionProbeUsage: 1
-  m_MaterialTemplate: {fileID: 2100000, guid: e8bcca493947deb4d8da8e2b0fd94b39, type: 2}
+  m_MaterialTemplate: {fileID: 2100000, guid: 0f3d1b62bb15f994c83dea36e84d20aa, type: 2}
   m_BakeLightProbesForTrees: 1
   m_PreserveTreePrototypeLayers: 0
   m_DeringLightProbesForTrees: 1
@@ -90965,7 +90965,7 @@ Terrain:
   m_StaticShadowCaster: 0
   m_IgnoreQualitySettings: 0
   m_ReflectionProbeUsage: 1
-  m_MaterialTemplate: {fileID: 2100000, guid: e8bcca493947deb4d8da8e2b0fd94b39, type: 2}
+  m_MaterialTemplate: {fileID: 2100000, guid: 0f3d1b62bb15f994c83dea36e84d20aa, type: 2}
   m_BakeLightProbesForTrees: 1
   m_PreserveTreePrototypeLayers: 0
   m_DeringLightProbesForTrees: 1
@@ -94195,7 +94195,7 @@ Terrain:
   m_StaticShadowCaster: 0
   m_IgnoreQualitySettings: 0
   m_ReflectionProbeUsage: 1
-  m_MaterialTemplate: {fileID: 2100000, guid: e8bcca493947deb4d8da8e2b0fd94b39, type: 2}
+  m_MaterialTemplate: {fileID: 2100000, guid: 0f3d1b62bb15f994c83dea36e84d20aa, type: 2}
   m_BakeLightProbesForTrees: 1
   m_PreserveTreePrototypeLayers: 0
   m_DeringLightProbesForTrees: 1
